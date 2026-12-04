@@ -1,0 +1,86 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="description" content="SENTINEL is an interactive particle sculpture. Brush across the prototype to move its surface.">
+  <link rel="icon" href="./sentinel.svg" type="image/svg+xml">
+  <title>SENTINEL</title>
+</head>
+<body>
+  <main aria-label="SENTINEL exhibit">
+    <canvas id="stage" aria-label="Interactive three-dimensional particle sculpture"></canvas>
+  </main>
+  <header class="nav">
+    <a class="brand" href="./" aria-label="Sentinel home">
+      <svg width="25" height="28" viewBox="0 0 31 34" fill="none" aria-hidden="true"><path d="M15.5 2 29 9.5V24.5L15.5 32 2 24.5V9.5L15.5 2Z" stroke="currentColor"/><path d="m10 13 5.5-3 5.5 3-11 7 5.5 3 5.5-3M15.5 5v3m0 18v3" stroke="currentColor" stroke-width="1.5"/></svg>
+      SENTINEL
+    </a>
+    <div class="nav-actions">
+      <button class="icon-button" id="fullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+      <button class="icon-button" id="panel-toggle" type="button" aria-label="Open settings" aria-controls="settings" aria-expanded="false" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4m4 0h8M4 17h8m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg></button>
+    </div>
+  </header>
+  <dialog id="settings" class="settings" aria-labelledby="settings-title">
+    <div class="settings-frame">
+      <header class="settings-header">
+        <h1 id="settings-title">Settings</h1>
+        <button class="icon-button" id="panel-close" type="button" aria-label="Close settings" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="settings-body">
+        <section aria-labelledby="particle-heading">
+          <h2 id="particle-heading">Particles</h2>
+          <div id="particle-controls" class="sliders"></div>
+          <div id="color-controls" class="color-controls"></div>
+        </section>
+        <section aria-labelledby="physics-heading">
+          <h2 id="physics-heading">Physics</h2>
+          <div id="physics-controls" class="sliders"></div>
+        </section>
+        <section aria-labelledby="render-heading">
+          <h2 id="render-heading">Rendering</h2>
+          <div id="render-controls" class="sliders"></div>
+          <label class="setting-row">Rendering quality
+            <select id="quality"><option value="auto">Auto</option><option value="high">High</option><option value="balanced">Balanced</option><option value="low">Low</option></select>
+          </label>
+          <label class="setting-row switch-row">Ambient dust<input type="checkbox" id="ambient"><span class="switch"></span></label>
+        </section>
+        <section aria-labelledby="camera-heading">
+          <h2 id="camera-heading">Camera</h2>
+          <label class="setting-row switch-row">Auto-rotation<input type="checkbox" id="rotation"><span class="switch"></span></label>
+          <div id="camera-controls" class="sliders"></div>
+          <div class="setting-row"><span>View</span><div class="segmented" role="group" aria-label="Camera view"><button id="body-mode" type="button" aria-pressed="true">Full body</button><button id="head-mode" type="button" aria-pressed="false">Head</button></div></div>
+          <button class="text-button" id="camera-reset" type="button">Reset camera</button>
+        </section>
+        <section aria-labelledby="info-heading">
+          <h2 id="info-heading">Simulation</h2>
+          <dl class="telemetry">
+            <div><dt>Model</dt><dd id="stage-name">Sentinel</dd></div>
+            <div><dt>Particles</dt><dd id="particle-value">—</dd></div>
+            <div><dt>Frame rate</dt><dd id="fps-value">—</dd></div>
+            <div><dt>Status</dt><dd id="status-value">Initializing</dd></div>
+            <div><dt>Renderer</dt><dd id="engine-value">—</dd></div>
+          </dl>
+          <button class="text-button" id="upload" type="button">Load GLB</button>
+          <input id="model-file" type="file" accept=".glb,model/gltf-binary" hidden>
+        </section>
+      </div>
+      <footer class="settings-actions">
+        <button id="burst" type="button">Disperse</button>
+        <button id="reset" type="button">Reset simulation</button>
+      </footer>
+    </div>
+  </dialog>
+  <div id="drop-overlay" hidden>Drop a GLB model</div>
+  <div id="notice" popover="manual" role="status"></div>
+  <div id="loading" class="loader" role="status">
+    <div>
+      <img src="./sentinel.svg" alt="" width="32" height="36">
+      <p id="loading-text">Loading Sentinel</p>
+      <div class="loading-track"><i id="loading-progress"></i></div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
